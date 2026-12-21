@@ -1,0 +1,6 @@
+# The JAX side: the classical analytical force field, the Behler-Parrinello NN,
+# the error benchmark for both, their MD trajectories, and the plots.
+# Verified on Python 3.13.5.
+jax==0.11.1
+numpy==2.5.2
+matplotlib==3.11.1

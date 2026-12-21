@@ -1,0 +1,7 @@
+# The NequIP side: evaluating and running MD with the equivariant GNN.
+# Needs its own environment, since nequip pins torch and the JAX side does not
+# need either. Verified on Python 3.11.16.
+torch==2.13.0
+nequip==0.19.1
+ase==3.29.0
+numpy==2.4.6

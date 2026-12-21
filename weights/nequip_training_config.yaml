@@ -1,0 +1,91 @@
+# Minimal NequIP run: a small E(3)-equivariant potential trained on rMD17
+# ethanol (real DFT -- 1000 train / 200 val / 1000 test), then test-set
+# energy + force MAE.  Structure follows NequIP's own tested
+# `minimal_aspirin.yaml`; only the dataset, split sizes, and epoch count
+# are changed.
+#
+#   conda activate mlpot
+#   python setup_data.py        # once, so rMD17 isn't re-downloaded
+#   nequip-train -cn ethanol    # run from inside this folder
+#
+# Results land in ./outputs/<date>/<time>/  (checkpoints, metrics, logs).
+
+run: [train, test]
+
+seed: 123
+cutoff_radius: 5.0
+model_type_names: [C, H, O]
+chemical_species: ${model_type_names}
+
+dataloader:
+  _target_: torch.utils.data.DataLoader
+  batch_size: 16
+
+data:
+  _target_: nequip.data.datamodule.rMD17DataModule
+  dataset: ethanol
+  data_source_dir: rmd17_data          # populated by setup_data.py
+  seed: ${seed}
+  subset_len: 2200
+  train_val_test_split: [1000, 200, 1000]
+  transforms:
+    - _target_: nequip.data.transforms.ChemicalSpeciesToAtomTypeMapper
+      model_type_names: ${model_type_names}
+      chemical_species_to_atom_type_map: ${list_to_identity_dict:${chemical_species}}
+    - _target_: nequip.data.transforms.NeighborListTransform
+      r_max: ${cutoff_radius}
+  train_dataloader: ${dataloader}
+  val_dataloader: ${dataloader}
+  test_dataloader: ${dataloader}
+  stats_manager:
+    _target_: nequip.data.CommonDataStatisticsManager
+    type_names: ${model_type_names}
+    dataloader_kwargs:
+      batch_size: 16
+
+trainer:
+  _target_: lightning.Trainer
+  accelerator: cpu
+  max_epochs: 50
+  check_val_every_n_epoch: 1
+  log_every_n_steps: 10
+  callbacks:
+    - _target_: lightning.pytorch.callbacks.ModelCheckpoint
+      monitor: val0_epoch/weighted_sum
+      dirpath: ${hydra:runtime.output_dir}
+      filename: best
+      save_top_k: 1
+      save_last: true
+
+training_module:
+  _target_: nequip.train.EMALightningModule
+  loss:
+    _target_: nequip.train.EnergyForceLoss
+    per_atom_energy: true
+    coeffs:
+      total_energy: 1.0
+      forces: 10.0
+  val_metrics:
+    _target_: nequip.train.EnergyForceMetrics
+    coeffs:
+      total_energy_mae: 1.0
+      forces_mae: 1.0
+  test_metrics: ${training_module.val_metrics}
+  optimizer:
+    _target_: torch.optim.Adam
+    lr: 0.005
+  model:
+    _target_: nequip.model.NequIPGNNModel
+    seed: ${seed}
+    model_dtype: float32
+    type_names: ${model_type_names}
+    r_max: ${cutoff_radius}
+    l_max: 2
+    parity: true
+    num_layers: 3
+    num_features: 32
+    radial_mlp_depth: 1
+    radial_mlp_width: 8
+    avg_num_neighbors: ${training_data_stats:per_type_num_neighbors_mean}
+    per_type_energy_shifts: ${training_data_stats:per_atom_energy_mean}
+    per_type_energy_scales: ${training_data_stats:per_type_forces_rms}

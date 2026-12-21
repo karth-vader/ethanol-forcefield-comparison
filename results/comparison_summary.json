@@ -1,0 +1,39 @@
+{
+  "results": {
+    "analytical": {
+      "name": "analytical",
+      "n_test": 1000,
+      "energy_offset_kcal_mol": -97085.65310319001,
+      "energy_mae_kcal_mol": 2.04216824554326,
+      "energy_rmse_kcal_mol": 2.570620207606848,
+      "force_mae_kcal_mol_A": 11.894728116142119,
+      "force_rmse_kcal_mol_A": 17.160893152446185
+    },
+    "bp_nn": {
+      "name": "bp_nn",
+      "n_test": 1000,
+      "energy_offset_kcal_mol": 0.08715599674911936,
+      "energy_mae_kcal_mol": 1.1734433986838557,
+      "energy_rmse_kcal_mol": 1.4948373204677612,
+      "force_mae_kcal_mol_A": 2.785665480192106,
+      "force_rmse_kcal_mol_A": 3.732902508752222
+    },
+    "nequip": {
+      "name": "nequip",
+      "checkpoint": "/Users/karthikeyakusuma/Library/CloudStorage/OneDrive-Personal/Desktop/STUFF/Future/Code/ethanol-forcefield-comparison/weights/nequip_ethanol_best.ckpt",
+      "n_test": 1000,
+      "energy_offset_kcal_mol": -0.19048189641140925,
+      "energy_mae_kcal_mol": 0.1892046521098091,
+      "energy_rmse_kcal_mol": 0.24955427916969947,
+      "force_mae_kcal_mol_A": 0.7329146168475869,
+      "force_rmse_kcal_mol_A": 1.071617915286303
+    }
+  },
+  "best_energy_model": "nequip",
+  "best_force_model": "nequip",
+  "notes": [
+    "  analytical   energy error is 10.79x the best (+979%);  force error is 16.23x the best (+1523%)",
+    "  bp_nn        energy error is  6.20x the best (+520%);  force error is  3.80x the best (+280%)",
+    "  nequip       energy error is  1.00x the best (best);  force error is  1.00x the best (best)"
+  ]
+}

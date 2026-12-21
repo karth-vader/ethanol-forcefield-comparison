@@ -1,0 +1,12 @@
+{
+  "nequip": {
+    "name": "nequip",
+    "checkpoint": "/Users/karthikeyakusuma/Library/CloudStorage/OneDrive-Personal/Desktop/STUFF/Future/Code/ethanol-forcefield-comparison/weights/nequip_ethanol_best.ckpt",
+    "n_test": 1000,
+    "energy_offset_kcal_mol": -0.19048189641140925,
+    "energy_mae_kcal_mol": 0.1892046521098091,
+    "energy_rmse_kcal_mol": 0.24955427916969947,
+    "force_mae_kcal_mol_A": 0.7329146168475869,
+    "force_rmse_kcal_mol_A": 1.071617915286303
+  }
+}
