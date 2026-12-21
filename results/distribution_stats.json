@@ -1,0 +1,66 @@
+{
+  "what": "1-Wasserstein distance from the DFT test distribution. Lower is better. The torsion uses circular transport.",
+  "caveat": "The three trajectories are NOT integrated identically: the two JAX models run velocity-Verlet with velocity rescaling at 0.1 fs for 2 ps, NequIP runs ASE Langevin at 0.5 fs for 10 ps. Distribution WIDTHS respond to the thermostat far more strongly than means do, so every number here describes a model together with its integrator, not the model alone. The torsion is not ergodic over 2 ps, so that column reports which basin a run stayed in, not a population.",
+  "checks": {
+    "agrees_with_bond_length_stats": {
+      "max_abs_mean_difference_A": 0.0,
+      "where": "",
+      "passes_at_4dp": true
+    },
+    "dft_self_distance_zero": {
+      "bond_C0-C1": 0.0,
+      "angle": 0.0,
+      "torsion": 0.0
+    }
+  },
+  "models": {
+    "analytical": {
+      "n_frames": 200,
+      "bond_W1_A": {
+        "C0-C1": 0.00608019675721116,
+        "C0-O2": 0.028870514100635885,
+        "C0-H3": 0.01976494773400332,
+        "C0-H4": 0.017407662151718337,
+        "C1-H5": 0.018718865316234415,
+        "C1-H6": 0.016567504874285564,
+        "C1-H7": 0.016706935044316418,
+        "O2-H8": 0.018291515015636584
+      },
+      "mean_bond_W1_A": 0.01780101762425521,
+      "angle_W1_deg": 2.533990420850153,
+      "torsion_W1_deg": 34.87202504409743
+    },
+    "bp_nn": {
+      "n_frames": 200,
+      "bond_W1_A": {
+        "C0-C1": 0.01978341939827754,
+        "C0-O2": 0.025617188376001552,
+        "C0-H3": 0.01351972959087209,
+        "C0-H4": 0.015171177328661758,
+        "C1-H5": 0.022313047310895465,
+        "C1-H6": 0.020073709494429937,
+        "C1-H7": 0.018683707475843546,
+        "O2-H8": 0.025037290790149352
+      },
+      "mean_bond_W1_A": 0.020024908720641405,
+      "angle_W1_deg": 0.9426807638994542,
+      "torsion_W1_deg": 39.06385984787953
+    },
+    "nequip": {
+      "n_frames": 1002,
+      "bond_W1_A": {
+        "C0-C1": 0.00893794594821844,
+        "C0-O2": 0.01892392317018636,
+        "C0-H3": 0.01051183720119521,
+        "C0-H4": 0.012893183507423495,
+        "C1-H5": 0.008513314705017072,
+        "C1-H6": 0.00954461818777865,
+        "C1-H7": 0.007449901853737595,
+        "O2-H8": 0.0032346448716050486
+      },
+      "mean_bond_W1_A": 0.010001171180645233,
+      "angle_W1_deg": 0.6853148854082849,
+      "torsion_W1_deg": 7.167338521900994
+    }
+  }
+}

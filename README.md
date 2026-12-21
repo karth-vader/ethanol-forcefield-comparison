@@ -56,6 +56,40 @@ vibrational spectrum) could well separate the models again. The two JAX models
 and NequIP are integrated differently, as described under
 [Limitations](#limitations). And this is one 9-atom molecule.
 
+**Distribution shape**, 1-Wasserstein distance from the DFT distribution, lower better
+(`results/distribution_stats.json`). The table above compares the *centre* of each
+distribution; this one compares its *shape*:
+
+| model | mean bond W1 (Å) | angle W1 (°) | torsion W1 (°) | Force MAE rank |
+|---|---|---|---|---|
+| Classical FF | 0.0178 | 2.534 | 34.87 | 3rd |
+| Descriptor NN | 0.0200 | 0.943 | 39.06 | 2nd |
+| NequIP | **0.0100** | **0.685** | **7.17** | 1st |
+
+The two tables answer different questions and neither replaces the other. On the centre of
+the bond-length distribution the descriptor NN is best; on its shape it is **last**, behind
+the classical force field it beats by a factor of 4 on force error. It puts the mean in the
+right place and the width in the wrong one, which is invisible to any summary that reports
+only a mean.
+
+So the ranking still does not follow force error, and this is the cleanest statement of
+that: the classical FF and the descriptor NN run under the *same* integrator, the same
+2 ps, the same 200 frames, so the comparison between those two is controlled, and the model
+with 4x lower force error samples the worse bond-length distribution.
+
+NequIP's lead here is **not** controlled and should not be read as one. It ran under ASE
+Langevin for 10 ps and 1002 frames against velocity-rescaling for 2 ps and 200 frames, and
+distribution widths respond to the thermostat far more strongly than means do, so part of
+that column is its integrator and its longer run. The torsion column is the worst affected:
+2 ps does not sample the hydroxyl rotor ergodically, so for the two JAX models it reports
+which basin the run stayed in rather than a population. Putting all three under one
+integrator is what would turn this into a real head-to-head.
+
+The torsion uses circular rather than straight-line transport, because a dihedral is
+periodic and ethanol's hydroxyl minima sit near 180° and near ±60°, so a distribution
+straddles the ±180° branch cut. On a line that cut would be charged as a real difference
+when it is only an artefact of where the angle was cut.
+
 ## What is here
 
 ```
