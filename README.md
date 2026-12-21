@@ -90,6 +90,41 @@ periodic and ethanol's hydroxyl minima sit near 180° and near ±60°, so a dist
 straddles the ±180° branch cut. On a line that cut would be charged as a real difference
 when it is only an artefact of where the angle was cut.
 
+**The same distributions read as free energies** (`results/free_energy_profile.json`). A
+potential of mean force is `W(x) = -kT ln P(x)`, so the error in it is in **kcal/mol** — the
+same units as the force MAE in the first table. This is the first dynamical number here that
+can sit beside the static one without a change of units in the middle:
+
+| model | bond C0–O2 | angle C1–C0–O2 | torsion | Force MAE | Force MAE rank |
+|---|---|---|---|---|---|
+| Classical FF | 1.182 | 0.854 | 0.732 | 11.895 | 3rd |
+| Descriptor NN | 1.417 | 0.635 | 0.413 | 2.786 | 2nd |
+| NequIP | **0.982** | **0.575** | **0.253** | 0.733 | 1st |
+
+max |ΔW| against the DFT test set, kcal/mol. Counting-noise floors are in the JSON; the
+torsion rows for the two JAX models do **not** clear theirs, so those two cells mean "no
+measurable difference", not "accurate".
+
+Two things worth taking from it. **No model reaches 0.5 kcal/mol on the bond PMF.** NequIP
+has 16x lower force error than the classical force field and is still at roughly twice that
+bar, so a large improvement in force error did not deliver a free-energy-grade distribution.
+And on the controlled pair, classical FF against descriptor NN under the same integrator,
+same 2 ps and same 200 frames, **the descriptor NN is the worse of the two** on the bond PMF,
+1.417 against 1.182, with 4x less force error. That is the same inversion the distribution
+table shows, now in energy units.
+
+Why 0.5 kcal/mol: free energy workflows are commonly judged against chemical accuracy near
+1 kcal/mol, and the harder condensed-phase ones against about half of it, so it is a bar
+someone would actually apply rather than one chosen here.
+
+**This is not a solvation free energy.** There is no solvent, no condensed phase and no
+alchemical leg: it is one 9-atom molecule in vacuum, integrated over its own internal
+coordinates. Nothing here transfers to a hydration or solvation number without doing that
+calculation properly. The torsional rows are further limited by ergodicity, since 2 ps does
+not cross the hydroxyl barrier, so for the JAX models they describe one basin rather than a
+population. The DFT reference is also somebody else's MD at its own temperature against
+trajectories run at 300 K, so some part of every ΔW is a temperature mismatch.
+
 ## What is here
 
 ```
@@ -103,6 +138,8 @@ compare_all.py             combines both into the table and results/error_compar
 run_sim_jax.py             300 K NVT trajectories for the classical FF and the BP-NN
 run_sim_nequip.py          300 K Langevin trajectory for NequIP
 bond_length_stats.py       bond-length means and spreads from all three trajectories
+distribution_stats.py      Wasserstein distances: distribution shape, not just its centre
+free_energy_profile.py     the same distributions as potentials of mean force, in kcal/mol
 live_view_all.py           live three-panel viewer, for watching rather than measuring
 data/                      rMD17 ethanol, official split "01": 1000 test configs
 weights/                   the trained BP-NN parameters and the NequIP checkpoint
@@ -123,6 +160,8 @@ pip install -r requirements-jax.txt
 python evaluate_error_jax.py
 python run_sim_jax.py
 python bond_length_stats.py
+python distribution_stats.py
+python free_energy_profile.py
 python compare_all.py
 ```
 

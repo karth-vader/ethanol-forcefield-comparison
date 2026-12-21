@@ -1,0 +1,119 @@
+{
+  "what": "Potential of mean force W(x) = -kT ln P(x) at 300 K, per model, against the DFT test set. Errors in kcal/mol, the same units as the force MAE in the static table.",
+  "kT_kcal_per_mol": 0.5961612775812619,
+  "temperature_K": 300.0,
+  "bins": 20,
+  "min_count_per_bin": 5,
+  "not_a_solvation_free_energy": "Gas phase, one 9-atom molecule, no solvent and no alchemical leg. This is an internal-coordinate PMF, not a hydration or solvation free energy, and nothing here transfers to one.",
+  "caveats": {
+    "ergodicity": "The two JAX runs are 2 ps with 200 frames and do not cross the hydroxyl rotor barrier, so their torsional PMF describes the shape of one basin, never a population or a barrier.",
+    "integrators_differ": "NequIP ran ASE Langevin 0.5 fs for 10 ps (1002 frames); the two JAX models ran velocity-Verlet with velocity rescaling at 0.1 fs for 2 ps (200 frames). The controlled pair is classical FF against descriptor NN.",
+    "reference_temperature": "The DFT test set is somebody else's MD at its own temperature, while these trajectories run at 300 K, so part of any dW is a temperature mismatch, not model error."
+  },
+  "checks": {
+    "gaussian_recovers_analytic_parabola": {
+      "max_abs_error_kcal_per_mol": 0.02241878088844107,
+      "passes": true
+    },
+    "dft_against_itself": {
+      "bond_C0-O2": 0.0,
+      "angle_C1-C0-O2": 0.0,
+      "torsion_H8-O2-C0-C1": 0.0
+    }
+  },
+  "frame_counts": {
+    "dft_test_set": 1000,
+    "analytical": 200,
+    "bp_nn": 200,
+    "nequip": 1002
+  },
+  "models": {
+    "analytical": {
+      "bond_C0-O2": {
+        "status": "ok",
+        "bins_compared": 12,
+        "max_abs_dW_kcal_per_mol": 1.182279814380058,
+        "rms_dW_kcal_per_mol": 0.5109258989555258,
+        "noise_floor_kcal_per_mol": 0.17239193580846218,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "angle_C1-C0-O2": {
+        "status": "ok",
+        "bins_compared": 15,
+        "max_abs_dW_kcal_per_mol": 0.8541884493829313,
+        "rms_dW_kcal_per_mol": 0.47361961247607437,
+        "noise_floor_kcal_per_mol": 0.17220609760361852,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "torsion_H8-O2-C0-C1": {
+        "status": "ok",
+        "bins_compared": 13,
+        "max_abs_dW_kcal_per_mol": 0.732366409166842,
+        "rms_dW_kcal_per_mol": 0.39322782258807254,
+        "noise_floor_kcal_per_mol": 0.16613642426143474,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      }
+    },
+    "bp_nn": {
+      "bond_C0-O2": {
+        "status": "ok",
+        "bins_compared": 6,
+        "max_abs_dW_kcal_per_mol": 1.417095638718488,
+        "rms_dW_kcal_per_mol": 0.7107321768841574,
+        "noise_floor_kcal_per_mol": 0.13701357982926882,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "angle_C1-C0-O2": {
+        "status": "ok",
+        "bins_compared": 11,
+        "max_abs_dW_kcal_per_mol": 0.6349091839369791,
+        "rms_dW_kcal_per_mol": 0.31579948698156063,
+        "noise_floor_kcal_per_mol": 0.15111075787292158,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "torsion_H8-O2-C0-C1": {
+        "status": "ok",
+        "bins_compared": 10,
+        "max_abs_dW_kcal_per_mol": 0.41322750871446656,
+        "rms_dW_kcal_per_mol": 0.2389436407614168,
+        "noise_floor_kcal_per_mol": 0.13855377457146248,
+        "under_half_chemical_accuracy": true,
+        "above_noise_floor": false
+      }
+    },
+    "nequip": {
+      "bond_C0-O2": {
+        "status": "ok",
+        "bins_compared": 10,
+        "max_abs_dW_kcal_per_mol": 0.9815563752091374,
+        "rms_dW_kcal_per_mol": 0.41020890478507327,
+        "noise_floor_kcal_per_mol": 0.08711297173585066,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "angle_C1-C0-O2": {
+        "status": "ok",
+        "bins_compared": 16,
+        "max_abs_dW_kcal_per_mol": 0.5749214000732894,
+        "rms_dW_kcal_per_mol": 0.25370314314238096,
+        "noise_floor_kcal_per_mol": 0.11053976637255174,
+        "under_half_chemical_accuracy": false,
+        "above_noise_floor": true
+      },
+      "torsion_H8-O2-C0-C1": {
+        "status": "ok",
+        "bins_compared": 20,
+        "max_abs_dW_kcal_per_mol": 0.25255324000067514,
+        "rms_dW_kcal_per_mol": 0.13075066178486447,
+        "noise_floor_kcal_per_mol": 0.09394597973382168,
+        "under_half_chemical_accuracy": true,
+        "above_noise_floor": false
+      }
+    }
+  }
+}
