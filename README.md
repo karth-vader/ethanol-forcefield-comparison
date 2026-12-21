@@ -98,12 +98,16 @@ can sit beside the static one without a change of units in the middle:
 | model | bond C0–O2 | angle C1–C0–O2 | torsion | Force MAE | Force MAE rank |
 |---|---|---|---|---|---|
 | Classical FF | 1.182 | 0.854 | 0.732 | 11.895 | 3rd |
-| Descriptor NN | 1.417 | 0.635 | 0.413 | 2.786 | 2nd |
-| NequIP | **0.982** | **0.575** | **0.253** | 0.733 | 1st |
+| Descriptor NN | 1.417 | 0.635 | 0.413 † | 2.786 | 2nd |
+| NequIP | **0.982** | **0.575** | 0.253 † | 0.733 | 1st |
 
-max |ΔW| against the DFT test set, kcal/mol. Counting-noise floors are in the JSON; the
-torsion rows for the two JAX models do **not** clear theirs, so those two cells mean "no
-measurable difference", not "accurate".
+max |ΔW| against the DFT test set, kcal/mol. **† below its own counting-noise floor**, so the
+cell means "no measurable difference at this sample size", not "accurate". The test is
+`peak > 3 x kT/sqrt(n)` per bin (`above_noise_floor` in the JSON), and the two rows that fail
+it are Descriptor NN and NequIP on the torsion, not the two shortest runs: the classical force
+field's torsion error of 0.732 clears its floor of 0.166 and is a real result. Note also that
+`under_half_chemical_accuracy` reads true for both daggered cells only because they are below
+the floor, so neither is evidence that any model reaches 0.5 kcal/mol on the torsion.
 
 Two things worth taking from it. **No model reaches 0.5 kcal/mol on the bond PMF.** NequIP
 has 16x lower force error than the classical force field and is still at roughly twice that
