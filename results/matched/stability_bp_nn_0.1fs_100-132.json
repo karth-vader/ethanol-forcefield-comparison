@@ -1,0 +1,226 @@
+[
+ {
+  "chain": 100,
+  "longest_bond_A": 1.689,
+  "mean_T_K": 507.4,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 101,
+  "longest_bond_A": 1.725,
+  "mean_T_K": 490.0,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 102,
+  "longest_bond_A": 1.946,
+  "mean_T_K": 495.8,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 103,
+  "longest_bond_A": 1.673,
+  "mean_T_K": 504.1,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 104,
+  "longest_bond_A": 1.705,
+  "mean_T_K": 500.7,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 105,
+  "longest_bond_A": 2.541,
+  "mean_T_K": 529.0,
+  "broke_at_ps": 1.72,
+  "bond": "C0-H4"
+ },
+ {
+  "chain": 106,
+  "longest_bond_A": 1.687,
+  "mean_T_K": 488.3,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 107,
+  "longest_bond_A": 1.688,
+  "mean_T_K": 495.4,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 108,
+  "longest_bond_A": 1.713,
+  "mean_T_K": 500.6,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 109,
+  "longest_bond_A": 1.673,
+  "mean_T_K": 493.2,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 110,
+  "longest_bond_A": 2.499,
+  "mean_T_K": 501.9,
+  "broke_at_ps": 16.62,
+  "bond": "C1-H5"
+ },
+ {
+  "chain": 111,
+  "longest_bond_A": 2.478,
+  "mean_T_K": 522.7,
+  "broke_at_ps": 20.6,
+  "bond": "C1-H5"
+ },
+ {
+  "chain": 112,
+  "longest_bond_A": 1.7,
+  "mean_T_K": 505.8,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 113,
+  "longest_bond_A": 1.708,
+  "mean_T_K": 507.7,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 114,
+  "longest_bond_A": 1.713,
+  "mean_T_K": 508.8,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 115,
+  "longest_bond_A": 1.696,
+  "mean_T_K": 509.3,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 116,
+  "longest_bond_A": 1.705,
+  "mean_T_K": 502.1,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 117,
+  "longest_bond_A": 3.347,
+  "mean_T_K": 523.3,
+  "broke_at_ps": 19.66,
+  "bond": "C1-H5"
+ },
+ {
+  "chain": 118,
+  "longest_bond_A": 1.71,
+  "mean_T_K": 483.5,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 119,
+  "longest_bond_A": 2.384,
+  "mean_T_K": 516.0,
+  "broke_at_ps": 12.72,
+  "bond": "C0-O2"
+ },
+ {
+  "chain": 120,
+  "longest_bond_A": 1.676,
+  "mean_T_K": 500.5,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 121,
+  "longest_bond_A": 1.689,
+  "mean_T_K": 502.3,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 122,
+  "longest_bond_A": 1.705,
+  "mean_T_K": 484.3,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 123,
+  "longest_bond_A": 2.893,
+  "mean_T_K": 527.1,
+  "broke_at_ps": 14.74,
+  "bond": "C1-H5"
+ },
+ {
+  "chain": 124,
+  "longest_bond_A": 2.024,
+  "mean_T_K": 500.7,
+  "broke_at_ps": 14.6,
+  "bond": "C0-O2"
+ },
+ {
+  "chain": 125,
+  "longest_bond_A": 2.473,
+  "mean_T_K": 508.8,
+  "broke_at_ps": 21.7,
+  "bond": "C1-H6"
+ },
+ {
+  "chain": 126,
+  "longest_bond_A": 1.698,
+  "mean_T_K": 496.2,
+  "broke_at_ps": null,
+  "bond": null
+ },
+ {
+  "chain": 127,
+  "longest_bond_A": 3.815,
+  "mean_T_K": 517.4,
+  "broke_at_ps": 1.52,
+  "bond": "C0-H3"
+ },
+ {
+  "chain": 128,
+  "longest_bond_A": 2.648,
+  "mean_T_K": 491.7,
+  "broke_at_ps": 13.62,
+  "bond": "C0-H4"
+ },
+ {
+  "chain": 129,
+  "longest_bond_A": 2.212,
+  "mean_T_K": 517.0,
+  "broke_at_ps": 11.18,
+  "bond": "C0-O2"
+ },
+ {
+  "chain": 130,
+  "longest_bond_A": 2.186,
+  "mean_T_K": 516.5,
+  "broke_at_ps": 9.88,
+  "bond": "C0-O2"
+ },
+ {
+  "chain": 131,
+  "longest_bond_A": 2.525,
+  "mean_T_K": 537.8,
+  "broke_at_ps": 19.42,
+  "bond": "C0-H4"
+ }
+]

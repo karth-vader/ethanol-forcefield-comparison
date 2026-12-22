@@ -7,9 +7,15 @@ field**, a **descriptor-based neural network** (Behler-Parrinello / wACSF), and
 trajectory so the static accuracy can be compared against what the models actually
 do when you integrate them forward in time.
 
-The short version: force error spans a factor of 16 across the three models, and
-the bond lengths they sample span a factor of 2. The most accurate model on forces
-is not the most accurate on bond-length distributions.
+The short version: force error on held-out configurations does not tell you how a model
+behaves once you run it. Under one integrator, at the temperature the reference was sampled
+at, the descriptor network has 4x lower force error than the classical force field, and it
+breaks the molecule in about a third of its runs while the classical field never does. See
+[Matched conditions](#matched-conditions-one-integrator-at-the-references-temperature).
+
+**Correction, 21 December 2026.** Two sections below compared trajectories run at 300 K with
+reference geometries that come from 500 K dynamics, and read the temperature difference as
+model error. Their tables are kept as they were, with what is wrong said beside them.
 
 ## Results
 
@@ -56,6 +62,10 @@ vibrational spectrum) could well separate the models again. The two JAX models
 and NequIP are integrated differently, as described under
 [Limitations](#limitations). And this is one 9-atom molecule.
 
+A fourth, added later: the reference geometries come from 500 K dynamics and these runs are at
+300 K, so part of each deviation is thermal expansion and not the model. The matched runs below
+do not have that problem.
+
 **Distribution shape**, 1-Wasserstein distance from the DFT distribution, lower better
 (`results/distribution_stats.json`). The table above compares the *centre* of each
 distribution; this one compares its *shape*:
@@ -66,24 +76,19 @@ distribution; this one compares its *shape*:
 | Descriptor NN | 0.0200 | 0.943 | 39.06 | 2nd |
 | NequIP | **0.0100** | **0.685** | **7.17** | 1st |
 
-The two tables answer different questions and neither replaces the other. On the centre of
-the bond-length distribution the descriptor NN is best; on its shape it is **last**, behind
-the classical force field it beats by a factor of 4 on force error. It puts the mean in the
-right place and the width in the wrong one, which is invisible to any summary that reports
-only a mean.
-
-So the ranking still does not follow force error, and this is the cleanest statement of
-that: the classical FF and the descriptor NN run under the *same* integrator, the same
-2 ps, the same 200 frames, so the comparison between those two is controlled, and the model
-with 4x lower force error samples the worse bond-length distribution.
+**What this table cannot say.** An earlier version of this README concluded from the first
+column that the descriptor NN samples the worst bond-length shape, and called that the cleanest
+statement here. It is not supported. A correct 300 K distribution is *narrower* than a 500 K
+one, so a model is charged for being right about temperature. At matched temperature the
+difference between those two models on this column is not resolved.
 
 NequIP's lead here is **not** controlled and should not be read as one. It ran under ASE
 Langevin for 10 ps and 1002 frames against velocity-rescaling for 2 ps and 200 frames, and
 distribution widths respond to the thermostat far more strongly than means do, so part of
 that column is its integrator and its longer run. The torsion column is the worst affected:
 2 ps does not sample the hydroxyl rotor ergodically, so for the two JAX models it reports
-which basin the run stayed in rather than a population. Putting all three under one
-integrator is what would turn this into a real head-to-head.
+which basin the run stayed in rather than a population. `run_sim_matched.py` puts
+all three under one integrator.
 
 The torsion uses circular rather than straight-line transport, because a dihedral is
 periodic and ethanol's hydroxyl minima sit near 180° and near ±60°, so a distribution
@@ -109,17 +114,18 @@ field's torsion error of 0.732 clears its floor of 0.166 and is a real result. N
 `under_half_chemical_accuracy` reads true for both daggered cells only because they are below
 the floor, so neither is evidence that any model reaches 0.5 kcal/mol on the torsion.
 
-Two things worth taking from it. **No model reaches 0.5 kcal/mol on the bond PMF.** NequIP
-has 16x lower force error than the classical force field and is still at roughly twice that
-bar, so a large improvement in force error did not deliver a free-energy-grade distribution.
-And on the controlled pair, classical FF against descriptor NN under the same integrator,
-same 2 ps and same 200 frames, **the descriptor NN is the worse of the two** on the bond PMF,
-1.417 against 1.182, with 4x less force error. That is the same inversion the distribution
-table shows, now in energy units.
+**What this table cannot say.** It converts 500 K reference counts into free energies with
+the 300 K value of kT. An earlier version concluded that no model reaches 0.5 kcal/mol on the
+bond, and that the descriptor NN is worse than the classical field. Neither holds:
 
-Why 0.5 kcal/mol: free energy workflows are commonly judged against chemical accuracy near
-1 kcal/mol, and the harder condensed-phase ones against about half of it, so it is a bar
-someone would actually apply rather than one chosen here.
+- A *perfect* model fails this test. A harmonic bond with exactly the reference's width, sampled
+  at 300 K and scored this way, comes out at a median max |ΔW| of 0.50 kcal/mol with 200 frames
+  and 0.81 with 1002.
+- Resampling the runs, the descriptor NN is the worse of the two in only 40% of resamples. Read
+  the reference at 500 K instead and the order reverses.
+
+The 0.5 kcal/mol bar itself, about half of chemical accuracy, is one the harder condensed-phase
+free energy workflows ask for. This table is not evidence about whether these models meet it.
 
 **This is not a solvation free energy.** There is no solvent, no condensed phase and no
 alchemical leg: it is one 9-atom molecule in vacuum, integrated over its own internal
@@ -128,6 +134,47 @@ calculation properly. The torsional rows are further limited by ergodicity, sinc
 not cross the hydroxyl barrier, so for the JAX models they describe one basin rather than a
 population. The DFT reference is also somebody else's MD at its own temperature against
 trajectories run at 300 K, so some part of every ΔW is a temperature mismatch.
+
+## Matched conditions: one integrator, at the reference's temperature
+
+`run_sim_matched.py` gives all three models the same BAOAB Langevin code, 0.5 fs step, friction,
+start geometries and random numbers, for 8 independent 20 ps chains at 500 K. Only the forces
+differ. The temperature is the one MD17's direct dynamics was run at
+([arXiv:2205.11663](https://arxiv.org/abs/2205.11663)); if the reference was effectively hotter, as
+[arXiv:2606.31660](https://arxiv.org/abs/2606.31660) argues, every model here is slightly too narrow for
+that reason and the comparison between models is unaffected. `matched_stats.py` scores them, resampling whole chains for the intervals, and adds the
+score a **perfect** model would get: 1000 reference configurations are a finite sample, so even
+the exact distribution does not score zero.
+
+| distance from DFT (95% interval) | Classical FF | Descriptor NN | NequIP | perfect model, 95th pct |
+|---|---|---|---|---|
+| mean bond W1 (Å) | 0.0176 (0.0170 to 0.0184) | 0.0860 (0.0086 to 0.2482) ‡ | 0.0096 (0.0090 to 0.0106) | 0.0022 |
+| angle W1 (°) | 2.85 (2.52 to 3.17) | 0.85 (0.57 to 2.10) ‡ | 0.45 (0.32 to 0.72) | 0.37 |
+| torsion W1 (°) | 8.0 (6.7 to 11.7) | 19.9 (16.2 to 25.5) ‡ | 4.6 (2.9 to 10.3) | 4.2 |
+
+‡ includes 2 of 8 chains in which a bond passed 2 Å. Without them: 0.0089 Å, 0.71° and 18.6°.
+
+- **The angle follows force error.** The hydroxyl torsion does not: the descriptor NN samples it
+  worse than the classical field, which has no torsion term at all, and that is true of every
+  intact chain (16.9 to 24.9° against 7.5 to 11.8°).
+- NequIP is closest on the angle and torsion, and still outside what a perfect model would score.
+- The bond PMF error (`CO_pmf_*` in the JSON) does not separate the models at this sample size.
+
+**Does the molecule survive?** `stability.py` repeats this with many more independent runs, 22 ps
+each, and counts those in which any bond passes 2 Å. The longest bond in the reference is 1.76 Å.
+
+| model | timestep | runs that broke | 95% interval |
+|---|---|---|---|
+| Classical FF | 0.5 fs | 0 of 64 | 0 to 6% |
+| **Descriptor NN** | 0.5 fs | **19 of 64** | 20 to 42% |
+| Descriptor NN | 0.1 fs | 13 of 32 | 26 to 58% |
+| NequIP | 0.5 fs | 0 of 8 | 0 to 32% |
+
+NequIP also held in all 8 of the matched chains above, but it was run far fewer times than the
+other two, so "no breaks seen" is weaker evidence for it.
+
+The 0.1 fs row is there because a molecule that comes apart at 0.5 fs could be the integrator's
+fault. It is not.
 
 ## What is here
 
@@ -144,6 +191,9 @@ run_sim_nequip.py          300 K Langevin trajectory for NequIP
 bond_length_stats.py       bond-length means and spreads from all three trajectories
 distribution_stats.py      Wasserstein distances: distribution shape, not just its centre
 free_energy_profile.py     the same distributions as potentials of mean force, in kcal/mol
+run_sim_matched.py         all three models, one integrator, 500 K, 8 chains each
+matched_stats.py           the same distances on those runs, with intervals and a perfect-model score
+stability.py               how often each model breaks the molecule, at two timesteps
 live_view_all.py           live three-panel viewer, for watching rather than measuring
 data/                      rMD17 ethanol, official split "01": 1000 test configs
 weights/                   the trained BP-NN parameters and the NequIP checkpoint
@@ -167,6 +217,10 @@ python bond_length_stats.py
 python distribution_stats.py
 python free_energy_profile.py
 python compare_all.py
+python run_sim_matched.py analytical
+python run_sim_matched.py bp_nn
+python matched_stats.py                       # after the NequIP chains below
+python stability.py run bp_nn 0.5 100 164
 ```
 
 ```bash
@@ -174,6 +228,8 @@ python compare_all.py
 pip install -r requirements-nequip.txt
 python evaluate_error_nequip.py
 python run_sim_nequip.py
+python run_sim_matched.py nequip              # about 40 minutes on one core
+python stability.py run nequip 0.5 100 108
 ```
 
 `compare_all.py` reads both JSON outputs, so run the NequIP evaluation before it
@@ -234,8 +290,8 @@ internal consistency.
   under velocity-Verlet with a velocity-rescaling thermostat at a 0.1 fs timestep
   for 2 ps; NequIP runs under ASE's Langevin integrator at 0.5 fs for 10 ps. So the
   bond-length comparison is "does each model, integrated sensibly, sample the right
-  geometry", not a controlled head-to-head of the dynamics. Putting all three under
-  one integrator is the obvious next step and would make the second table stronger.
+  geometry", not a controlled head-to-head of the dynamics. `run_sim_matched.py` is the
+  controlled version.
 - **The models are frozen, not retrained here.** They come from the parent project
   with converged weights on this dataset. Nothing in this repository trains anything,
   so it cannot say anything about training cost, data efficiency or seed variance.

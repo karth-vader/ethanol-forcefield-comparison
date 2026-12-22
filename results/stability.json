@@ -1,0 +1,49 @@
+{
+  "what": "Independent 22 ps runs at 500 K in which any bond passed 2.0 A",
+  "rows": [
+    {
+      "model": "analytical",
+      "dt_fs": 0.5,
+      "runs": 64,
+      "broke": 0,
+      "broke_ci95": [
+        0.0,
+        0.056626022971156334
+      ],
+      "past_2.5_A": 0
+    },
+    {
+      "model": "bp_nn",
+      "dt_fs": 0.1,
+      "runs": 32,
+      "broke": 13,
+      "broke_ci95": [
+        0.255194024803138,
+        0.5774027342701177
+      ],
+      "past_2.5_A": 6
+    },
+    {
+      "model": "bp_nn",
+      "dt_fs": 0.5,
+      "runs": 64,
+      "broke": 19,
+      "broke_ci95": [
+        0.19904999589075245,
+        0.4177043259412798
+      ],
+      "past_2.5_A": 14
+    },
+    {
+      "model": "nequip",
+      "dt_fs": 0.5,
+      "runs": 8,
+      "broke": 0,
+      "broke_ci95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "past_2.5_A": 0
+    }
+  ]
+}
