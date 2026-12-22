@@ -176,6 +176,39 @@ other two, so "no breaks seen" is weaker evidence for it.
 The 0.1 fs row is there because a molecule that comes apart at 0.5 fs could be the integrator's
 fault. It is not.
 
+### Would a novelty score have warned?
+
+A model that breaks in some runs and not others raises a practical question: is there a signal
+that says stop before it happens? Sevi and Laulainen
+([arXiv:2611.30066](https://arxiv.org/abs/2611.30066)) score foundation potentials with
+Mahalanobis++ on per-atom embeddings and ask three things of it: does it detect shift, does it
+rank error, and does it improve the decision that follows. In their case the decision is which
+crystals to send to DFT. `novelty_warning.py` asks the same three of the descriptor NN here, where
+the decision is whether to stop a trajectory. The control is a check with no network in it: how
+many reference standard deviations the most displaced bond is from its mean.
+
+| | novelty score | plain bond check |
+|---|---|---|
+| tells a broken frame from DFT (AUROC) | 1.00 | 1.00 |
+| ranks force error on real configurations (Spearman) | **0.53** (0.45 to 0.59) | 0.14 (0.04 to 0.22) |
+| warns 50 fs before a bond goes (AUROC) | 0.94 (0.87 to 0.99) | 0.96 (0.92 to 0.99) |
+| 100 fs before | 0.86 (0.77 to 0.95) | 0.89 (0.80 to 0.96) |
+| 200 fs before | 0.77 (0.63 to 0.88) | 0.76 (0.62 to 0.89) |
+| 500 fs before | 0.65 (0.50 to 0.79) | 0.61 (0.47 to 0.75) |
+| 1000 fs before | 0.58 (0.41 to 0.73) | 0.56 (0.41 to 0.70) |
+
+The score knows something the bond check does not, since it ranks force error far better. **That
+does not buy any extra warning.** Both are good a few vibrations ahead and close to a coin toss
+half a picosecond ahead. This script saves a frame every 5 fs rather than 20,
+which catches one more run crossing 2 Å: 20 of the same 64. Used as an alarm, set at the highest score of any held-out DFT
+configuration, novelty flags all 20 broken runs in advance and also 21 of the 44 that were fine.
+
+This has the same shape as their result, on a much smaller problem, and it is not a reproduction: one small
+network, one molecule, and half of the held-out set as the reference because the training set is
+not in this repository. 20 broken runs is few, so a modest advantage either way could be missed.
+Changing the covariance shrinkage (0.001 to 0.3), pooling atoms by maximum instead of mean, or
+calling a run broken at 2.5 Å does not change the conclusion.
+
 ## What is here
 
 ```
@@ -194,6 +227,7 @@ free_energy_profile.py     the same distributions as potentials of mean force, i
 run_sim_matched.py         all three models, one integrator, 500 K, 8 chains each
 matched_stats.py           the same distances on those runs, with intervals and a perfect-model score
 stability.py               how often each model breaks the molecule, at two timesteps
+novelty_warning.py         whether a novelty score warns before it breaks (after arXiv:2611.30066)
 live_view_all.py           live three-panel viewer, for watching rather than measuring
 data/                      rMD17 ethanol, official split "01": 1000 test configs
 weights/                   the trained BP-NN parameters and the NequIP checkpoint
@@ -221,6 +255,7 @@ python run_sim_matched.py analytical
 python run_sim_matched.py bp_nn
 python matched_stats.py                       # after the NequIP chains below
 python stability.py run bp_nn 0.5 100 164
+python novelty_warning.py
 ```
 
 ```bash
