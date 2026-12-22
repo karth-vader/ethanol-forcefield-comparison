@@ -198,39 +198,67 @@ many reference standard deviations the most displaced bond is from its mean.
 | 500 fs before | 0.65 (0.50 to 0.79) | 0.61 (0.47 to 0.75) |
 | 1000 fs before | 0.58 (0.41 to 0.73) | 0.56 (0.41 to 0.70) |
 
-The score knows something the bond check does not, since it ranks force error far better on held-out
-DFT configurations. **I found no sign that this buys any extra warning.** Both scores are good 100 fs
-ahead and weak by 500 fs, and at 1000 fs neither can be told from chance. Comparing the two on the
-same resampled runs, novelty minus bond check is -0.03 (-0.09 to +0.03) at 100 fs, 0.00 (-0.08 to
-+0.09) at 200 fs and +0.04 (-0.07 to +0.16) at 500 fs.
+Frame by frame, the two cannot be told apart as warnings: both are good 100 fs ahead and weak by
+500 fs, and at 1000 fs neither differs from chance. The score does rank force error far better, on
+held-out DFT configurations.
 
-Used as an alarm, the answer depends on where the limit is set:
+**As an alarm, the novelty score warns earlier.** Frames are not what someone running a simulation
+decides on. They set a limit, accept that some good runs will be stopped by mistake, and want the
+failures caught in time. `alarm_comparison.py` allows each alarm the same share of false stops and
+asks how early it catches the failures, on 256 independent runs, of which 80 failed:
 
-| | novelty score | plain bond check |
+| good runs stopped by mistake | failures caught at least 100 fs ahead: novelty | plain bond check | difference (95% interval) |
+|---|---|---|---|
+| 5% | 57% | 24% | +34 points (+16 to +57) |
+| **10%** | **75%** | **45%** | **+30 points (+14 to +46)** |
+| 20% | 76% | 64% | +12 points (+7 to +22) |
+| 50% | 84% | 84% | 0 points (-4 to +11) |
+
+- At 10% false stops the median warning is 290 fs for novelty and 80 fs for the bond check.
+- At 10% false stops both catch over 90% of failures if 20 fs of notice is enough. The gain is in the
+  notice, not in whether the failure is seen, and it is gone by 50% false stops.
+- I chose 100 fs and 10% as the main number after a check on the first 64 starting points had favoured
+  novelty at about that setting. The other 192 runs had not been looked at, and they give 78% against
+  45%, a difference of +15 to +48 points.
+- The limits are set and scored on the same good runs. Setting them on two of the four sets of 64 and
+  scoring the other two, novelty leads in all six splits (66 to 83% against 38 to 60%), though the
+  false stops then range from 5 to 24%.
+- An alarm at this setting would catch about 5% of the failures that early by luck.
+
+**The gain does not come from the network.** Other alarms at the same setting, 10% false stops and
+100 fs ahead:
+
+| alarm | caught | novelty minus this one (95% interval) |
 |---|---|---|
-| limit = highest score of any held-out DFT configuration: failed runs caught | 20 of 20 | 20 of 20 |
-| good runs stopped by mistake | 21 of 44 | 31 of 44 |
-| median warning | 222 fs | 407 fs |
-| limit = just low enough to catch all 20: good runs stopped by mistake | 15 of 44 | 4 of 44 |
+| novelty score, on the network's last hidden layer | 75% | |
+| **the same score on the raw input descriptors, no network** | **74%** | **+1 point (-5 to +6)** |
+| low potential energy | 54% | +21 points (+10 to +33) |
+| root mean square over all eight bonds | 47% | +28 points (+11 to +44) |
+| plain bond check | 45% | +30 points (+14 to +46) |
+| high potential energy | 10% | +65 points (+51 to +79) |
 
-At the first limit novelty stops fewer good runs and the bond check warns earlier. At equal
-sensitivity the bond check is the better alarm. That second limit is chosen on the same runs it is
-scored on, so it flatters both.
+What helps is scoring each atom's whole surroundings instead of only the bond lengths. The network's
+learned features add nothing measurable to that here. Stopping on low energy was tried because the
+energy turned out to fall before a failure, so its direction was picked after seeing the data.
 
-`novelty_sensitivity.py` repeats this with the covariance shrinkage from 0.001 to 0.3, atoms pooled
-by maximum instead of mean, and failure counted at 2.5 Å. No version of the novelty score separates
-from the bond check at any lead, and none stops fewer than 9 good runs at equal sensitivity.
+**This reverses what an earlier version of this section said.** It reported no sign of an earlier
+warning, from 20 failed runs, and compared the alarms by setting each just low enough to catch every
+failure. That counted a catch 5 fs before failure the same as one 500 fs before, which favours the
+bond check because it measures the very thing that defines failure. `novelty_sensitivity.py` still
+prints those counts. What it is good for is the frame by frame comparison, which does not change
+with the covariance shrinkage (0.001 to 0.3), with pooling atoms by maximum instead of mean, or with
+failure counted at 2.5 Å (timed from the 2 Å crossing).
 
 What this is not:
 
 - **Not a reproduction of their result.** One small network, one molecule, and half of the held-out
   set as the reference, because the training set is not in this repository. The outcome differs too:
   they found novelty ranks error only weakly (every |ρ| below 0.35), and here it does better.
-- **Not proof the two are equal.** 20 failed runs is few, so a modest advantage could be missed.
-- "Failed" means a bond passed 2 Å. 14 of the 20 went on past 2.5 Å, and 2 were back at normal bond
-  lengths in the last picosecond. This script saves a frame every 5 fs rather than 20, which is why
-  it counts 20 where the table above counts 19. The bond check telling a failed frame from DFT is
-  true by construction.
+- **Not a rule for other systems.** A few hundred femtoseconds is enough to stop a run, not to repair it.
+- "Failed" means a bond passed 2 Å. In the first 64 runs, 14 of the 20 went on past 2.5 Å, and 2 were
+  back at normal bond lengths in the last picosecond. These scripts save a frame every 5 fs rather
+  than 20, which is why they count 20 where the table above counts 19. The bond check telling a
+  failed frame from DFT is true by construction.
 
 ## What is here
 
@@ -251,7 +279,8 @@ run_sim_matched.py         all three models, one integrator, 500 K, 8 chains eac
 matched_stats.py           the same distances on those runs, with intervals and a perfect-model score
 stability.py               how often each model stretches a bond past 2 Å, at two timesteps
 novelty_warning.py         whether a novelty score warns before it happens (after arXiv:2611.30066)
-novelty_sensitivity.py     the same question under other choices, and the two scores compared directly
+novelty_sensitivity.py     the frame by frame answer under other choices
+alarm_comparison.py        how early each alarm catches a failing run, at equal false stops, 256 runs
 live_view_all.py           live three-panel viewer, for watching rather than measuring
 data/                      rMD17 ethanol, official split "01": 1000 test configs
 weights/                   the trained BP-NN parameters and the NequIP checkpoint
@@ -281,6 +310,8 @@ python matched_stats.py                       # after the NequIP chains below
 python stability.py run bp_nn 0.5 100 164
 python novelty_warning.py
 python novelty_sensitivity.py
+python alarm_comparison.py run 100            # then 200, 300 and 400
+python alarm_comparison.py table
 ```
 
 ```bash

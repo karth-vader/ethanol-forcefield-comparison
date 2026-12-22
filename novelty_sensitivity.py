@@ -8,6 +8,8 @@
 #     since two separate intervals cannot say whether one score is better;
 #   - false stops when each alarm is set just low enough to catch every
 #     failed run, so the two are compared at equal sensitivity;
+#     NOT a fair comparison of the alarms: a catch one frame before failure
+#     counts, which favours the bond check. alarm_comparison.py replaces it;
 #   - how many runs that pass 2.0 A come back to a normal bond length.
 #
 # Run in the JAX environment, about a minute:  python novelty_sensitivity.py

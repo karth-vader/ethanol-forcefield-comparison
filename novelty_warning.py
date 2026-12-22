@@ -1,8 +1,8 @@
 # ============================================================
 # novelty_warning.py
 #
-# stability.py finds that the descriptor network breaks the molecule in
-# a share of its 500 K runs. This asks whether a novelty score would
+# stability.py finds that the descriptor network stretches a bond past
+# 2 A in a share of its 500 K runs. This asks whether a novelty score would
 # have said so in advance.
 #
 # The score is Mahalanobis++ (Mueller and Hein, arXiv:2505.18032). Using

@@ -1,0 +1,1616 @@
+{
+  "what": "Two alarms allowed the same share of false stops: how early does each catch a failing run?",
+  "main_number": "caught_100_fs_ahead at 10% false stops",
+  "how_it_was_chosen": "after a check on the first 64 start points had favoured novelty at about that setting",
+  "runs": 256,
+  "failed": 80,
+  "intact": 176,
+  "failed_by_set": [
+    20,
+    15,
+    20,
+    25
+  ],
+  "results": [
+    {
+      "false_stops": 0.05,
+      "measure": "caught_20_fs_ahead",
+      "novelty": 0.7625,
+      "bond_check": 0.75,
+      "all_bonds": 0.825,
+      "high_energy": 0.0625,
+      "low_energy": 0.7375,
+      "no_network": 0.7625,
+      "novelty_ci95": [
+        0.5625,
+        0.925
+      ],
+      "bond_check_ci95": [
+        0.5125,
+        0.9125
+      ],
+      "all_bonds_ci95": [
+        0.5125,
+        0.925
+      ],
+      "high_energy_ci95": [
+        0.0125,
+        0.125
+      ],
+      "low_energy_ci95": [
+        0.4125,
+        0.825
+      ],
+      "no_network_ci95": [
+        0.5375,
+        0.9
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.012499999999999956,
+        "ci95": [
+          -0.17499999999999993,
+          0.22499999999999998
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -0.0625,
+        "ci95": [
+          -0.20031250000000003,
+          0.17499999999999993
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.7,
+        "ci95": [
+          0.48750000000000004,
+          0.875
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.02499999999999991,
+        "ci95": [
+          -0.0625,
+          0.22499999999999998
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.0,
+        "ci95": [
+          -0.15000000000000002,
+          0.13750000000000007
+        ]
+      }
+    },
+    {
+      "false_stops": 0.05,
+      "measure": "caught_100_fs_ahead",
+      "novelty": 0.575,
+      "bond_check": 0.2375,
+      "all_bonds": 0.325,
+      "high_energy": 0.05,
+      "low_energy": 0.5375,
+      "no_network": 0.5875,
+      "novelty_ci95": [
+        0.3625,
+        0.8
+      ],
+      "bond_check_ci95": [
+        0.075,
+        0.4253124999999997
+      ],
+      "all_bonds_ci95": [
+        0.1125,
+        0.4625
+      ],
+      "high_energy_ci95": [
+        0.012187500000000018,
+        0.1125
+      ],
+      "low_energy_ci95": [
+        0.125,
+        0.6375
+      ],
+      "no_network_ci95": [
+        0.3375,
+        0.8
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.33749999999999997,
+        "ci95": [
+          0.16249999999999998,
+          0.575
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.24999999999999994,
+        "ci95": [
+          0.09999999999999998,
+          0.47531249999999975
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.5249999999999999,
+        "ci95": [
+          0.28750000000000003,
+          0.7625
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.03749999999999998,
+        "ci95": [
+          -0.025000000000000022,
+          0.3375
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -0.012500000000000067,
+        "ci95": [
+          -0.13781250000000006,
+          0.14999999999999997
+        ]
+      }
+    },
+    {
+      "false_stops": 0.05,
+      "measure": "caught_500_fs_ahead",
+      "novelty": 0.3,
+      "bond_check": 0.125,
+      "all_bonds": 0.1625,
+      "high_energy": 0.0125,
+      "low_energy": 0.3125,
+      "no_network": 0.3,
+      "novelty_ci95": [
+        0.1625,
+        0.45
+      ],
+      "bond_check_ci95": [
+        0.0125,
+        0.2375
+      ],
+      "all_bonds_ci95": [
+        0.02468750000000002,
+        0.2625
+      ],
+      "high_energy_ci95": [
+        0.0,
+        0.05
+      ],
+      "low_energy_ci95": [
+        0.075,
+        0.4
+      ],
+      "no_network_ci95": [
+        0.125,
+        0.45
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.175,
+        "ci95": [
+          0.07499999999999998,
+          0.325
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.13749999999999998,
+        "ci95": [
+          0.04999999999999999,
+          0.27531249999999974
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.2875,
+        "ci95": [
+          0.1375,
+          0.4375
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": -0.012500000000000011,
+        "ci95": [
+          -0.0625,
+          0.16249999999999998
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.0,
+        "ci95": [
+          -0.07499999999999998,
+          0.11250000000000002
+        ]
+      }
+    },
+    {
+      "false_stops": 0.05,
+      "measure": "median_warning_fs",
+      "novelty": 192.5,
+      "bond_check": 32.5,
+      "all_bonds": 40.0,
+      "high_energy": 0.0,
+      "low_energy": 195.0,
+      "no_network": 167.5,
+      "novelty_ci95": [
+        40.0,
+        365.0
+      ],
+      "bond_check_ci95": [
+        20.0,
+        60.0
+      ],
+      "all_bonds_ci95": [
+        20.0,
+        75.06249999999994
+      ],
+      "high_energy_ci95": [
+        0.0,
+        0.0
+      ],
+      "low_energy_ci95": [
+        2.5,
+        270.0
+      ],
+      "no_network_ci95": [
+        44.9375,
+        370.0
+      ],
+      "novelty_minus_bond_check": {
+        "value": 160.0,
+        "ci95": [
+          17.5,
+          330.0
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 152.5,
+        "ci95": [
+          15.0,
+          317.56249999999994
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 192.5,
+        "ci95": [
+          40.0,
+          365.0
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": -2.5,
+        "ci95": [
+          -90.0,
+          202.5
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 25.0,
+        "ci95": [
+          -127.5,
+          117.5
+        ]
+      }
+    },
+    {
+      "false_stops": 0.1,
+      "measure": "caught_20_fs_ahead",
+      "novelty": 0.9125,
+      "bond_check": 0.925,
+      "all_bonds": 0.925,
+      "high_energy": 0.1125,
+      "low_energy": 0.75,
+      "no_network": 0.8375,
+      "novelty_ci95": [
+        0.8125,
+        0.9875
+      ],
+      "bond_check_ci95": [
+        0.8,
+        0.9875
+      ],
+      "all_bonds_ci95": [
+        0.8125,
+        0.9875
+      ],
+      "high_energy_ci95": [
+        0.0375,
+        0.1875
+      ],
+      "low_energy_ci95": [
+        0.6621875,
+        0.8375
+      ],
+      "no_network_ci95": [
+        0.75,
+        0.9125
+      ],
+      "novelty_minus_bond_check": {
+        "value": -0.012500000000000067,
+        "ci95": [
+          -0.08750000000000002,
+          0.09999999999999998
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -0.012500000000000067,
+        "ci95": [
+          -0.08750000000000002,
+          0.07500000000000007
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.7999999999999999,
+        "ci95": [
+          0.6871875000000001,
+          0.9125
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.16249999999999998,
+        "ci95": [
+          0.0625,
+          0.26250000000000007
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.07499999999999996,
+        "ci95": [
+          0.0,
+          0.16249999999999998
+        ]
+      }
+    },
+    {
+      "false_stops": 0.1,
+      "measure": "caught_100_fs_ahead",
+      "novelty": 0.75,
+      "bond_check": 0.45,
+      "all_bonds": 0.475,
+      "high_energy": 0.1,
+      "low_energy": 0.5375,
+      "no_network": 0.7375,
+      "novelty_ci95": [
+        0.625,
+        0.85
+      ],
+      "bond_check_ci95": [
+        0.2625,
+        0.625
+      ],
+      "all_bonds_ci95": [
+        0.2875,
+        0.6625
+      ],
+      "high_energy_ci95": [
+        0.025,
+        0.175
+      ],
+      "low_energy_ci95": [
+        0.425,
+        0.65
+      ],
+      "no_network_ci95": [
+        0.625,
+        0.8375
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.3,
+        "ci95": [
+          0.13749999999999996,
+          0.4625
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.275,
+        "ci95": [
+          0.11218749999999995,
+          0.4378124999999997
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.65,
+        "ci95": [
+          0.5125,
+          0.7875
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.21250000000000002,
+        "ci95": [
+          0.10000000000000009,
+          0.325
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.012499999999999956,
+        "ci95": [
+          -0.04999999999999993,
+          0.06281249999999972
+        ]
+      }
+    },
+    {
+      "false_stops": 0.1,
+      "measure": "caught_500_fs_ahead",
+      "novelty": 0.375,
+      "bond_check": 0.225,
+      "all_bonds": 0.2375,
+      "high_energy": 0.05,
+      "low_energy": 0.3125,
+      "no_network": 0.4,
+      "novelty_ci95": [
+        0.27468750000000003,
+        0.4875
+      ],
+      "bond_check_ci95": [
+        0.1125,
+        0.3375
+      ],
+      "all_bonds_ci95": [
+        0.125,
+        0.3375
+      ],
+      "high_energy_ci95": [
+        0.0,
+        0.1125
+      ],
+      "low_energy_ci95": [
+        0.2125,
+        0.4125
+      ],
+      "no_network_ci95": [
+        0.2875,
+        0.5125
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.15,
+        "ci95": [
+          0.07499999999999996,
+          0.26249999999999996
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.1375,
+        "ci95": [
+          0.0625,
+          0.23750000000000002
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.325,
+        "ci95": [
+          0.19999999999999998,
+          0.45
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.0625,
+        "ci95": [
+          0.0,
+          0.1375
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -0.025000000000000022,
+        "ci95": [
+          -0.07531249999999999,
+          0.025000000000000022
+        ]
+      }
+    },
+    {
+      "false_stops": 0.1,
+      "measure": "median_warning_fs",
+      "novelty": 290.0,
+      "bond_check": 80.0,
+      "all_bonds": 90.0,
+      "high_energy": 0.0,
+      "low_energy": 212.5,
+      "no_network": 330.0,
+      "novelty_ci95": [
+        174.9375,
+        472.5
+      ],
+      "bond_check_ci95": [
+        35.0,
+        187.81249999999972
+      ],
+      "all_bonds_ci95": [
+        40.0,
+        232.5
+      ],
+      "high_energy_ci95": [
+        0.0,
+        0.0
+      ],
+      "low_energy_ci95": [
+        55.0,
+        277.68749999999983
+      ],
+      "no_network_ci95": [
+        199.9375,
+        542.5
+      ],
+      "novelty_minus_bond_check": {
+        "value": 210.0,
+        "ci95": [
+          87.5,
+          362.5
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 200.0,
+        "ci95": [
+          75.0,
+          350.0
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 290.0,
+        "ci95": [
+          174.9375,
+          472.5
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 77.5,
+        "ci95": [
+          30.0,
+          242.56249999999994
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -40.0,
+        "ci95": [
+          -142.5625,
+          45.0
+        ]
+      }
+    },
+    {
+      "false_stops": 0.2,
+      "measure": "caught_20_fs_ahead",
+      "novelty": 0.975,
+      "bond_check": 0.9625,
+      "all_bonds": 0.9625,
+      "high_energy": 0.175,
+      "low_energy": 0.75,
+      "no_network": 0.85,
+      "novelty_ci95": [
+        0.9375,
+        1.0
+      ],
+      "bond_check_ci95": [
+        0.9125,
+        1.0
+      ],
+      "all_bonds_ci95": [
+        0.9125,
+        1.0
+      ],
+      "high_energy_ci95": [
+        0.1,
+        0.275
+      ],
+      "low_energy_ci95": [
+        0.6625,
+        0.85
+      ],
+      "no_network_ci95": [
+        0.7875,
+        0.925
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.012499999999999956,
+        "ci95": [
+          -0.025000000000000022,
+          0.0625
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.012499999999999956,
+        "ci95": [
+          -0.025000000000000022,
+          0.0625
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.8,
+        "ci95": [
+          0.6875,
+          0.8875000000000001
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.22499999999999998,
+        "ci95": [
+          0.13749999999999996,
+          0.3125
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.125,
+        "ci95": [
+          0.050000000000000044,
+          0.18781249999999972
+        ]
+      }
+    },
+    {
+      "false_stops": 0.2,
+      "measure": "caught_100_fs_ahead",
+      "novelty": 0.7625,
+      "bond_check": 0.6375,
+      "all_bonds": 0.65,
+      "high_energy": 0.1625,
+      "low_energy": 0.5375,
+      "no_network": 0.75,
+      "novelty_ci95": [
+        0.675,
+        0.8625
+      ],
+      "bond_check_ci95": [
+        0.5246875000000001,
+        0.7375
+      ],
+      "all_bonds_ci95": [
+        0.525,
+        0.7375
+      ],
+      "high_energy_ci95": [
+        0.0875,
+        0.2625
+      ],
+      "low_energy_ci95": [
+        0.425,
+        0.65
+      ],
+      "no_network_ci95": [
+        0.65,
+        0.8375
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.125,
+        "ci95": [
+          0.07468749999999998,
+          0.22499999999999998
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.11249999999999993,
+        "ci95": [
+          0.0625,
+          0.21250000000000002
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.6,
+        "ci95": [
+          0.4746875,
+          0.725
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.22499999999999998,
+        "ci95": [
+          0.125,
+          0.3375
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.012499999999999956,
+        "ci95": [
+          -0.03749999999999998,
+          0.07499999999999996
+        ]
+      }
+    },
+    {
+      "false_stops": 0.2,
+      "measure": "caught_500_fs_ahead",
+      "novelty": 0.3875,
+      "bond_check": 0.3125,
+      "all_bonds": 0.3125,
+      "high_energy": 0.1125,
+      "low_energy": 0.3125,
+      "no_network": 0.45,
+      "novelty_ci95": [
+        0.2875,
+        0.5
+      ],
+      "bond_check_ci95": [
+        0.2,
+        0.4125
+      ],
+      "all_bonds_ci95": [
+        0.2121875,
+        0.4125
+      ],
+      "high_energy_ci95": [
+        0.05,
+        0.2125
+      ],
+      "low_energy_ci95": [
+        0.2125,
+        0.4375
+      ],
+      "no_network_ci95": [
+        0.3375,
+        0.55
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.07500000000000001,
+        "ci95": [
+          0.024999999999999967,
+          0.16250000000000003
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.07500000000000001,
+        "ci95": [
+          0.012500000000000011,
+          0.16249999999999998
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.275,
+        "ci95": [
+          0.13749999999999998,
+          0.39999999999999997
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.07500000000000001,
+        "ci95": [
+          0.0,
+          0.1375
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -0.0625,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      }
+    },
+    {
+      "false_stops": 0.2,
+      "measure": "median_warning_fs",
+      "novelty": 327.5,
+      "bond_check": 237.5,
+      "all_bonds": 250.0,
+      "high_energy": 0.0,
+      "low_energy": 212.5,
+      "no_network": 352.5,
+      "novelty_ci95": [
+        195.0,
+        507.6249999999999
+      ],
+      "bond_check_ci95": [
+        107.5,
+        392.5
+      ],
+      "all_bonds_ci95": [
+        110.0,
+        425.0
+      ],
+      "high_energy_ci95": [
+        0.0,
+        0.0
+      ],
+      "low_energy_ci95": [
+        57.5,
+        285.0
+      ],
+      "no_network_ci95": [
+        260.0,
+        610.0
+      ],
+      "novelty_minus_bond_check": {
+        "value": 90.0,
+        "ci95": [
+          -0.06249999999999645,
+          202.6249999999999
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 77.5,
+        "ci95": [
+          -27.562499999999996,
+          200.0
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 327.5,
+        "ci95": [
+          195.0,
+          507.6249999999999
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 115.0,
+        "ci95": [
+          32.5,
+          260.06249999999994
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -25.0,
+        "ci95": [
+          -232.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "false_stops": 0.5,
+      "measure": "caught_20_fs_ahead",
+      "novelty": 0.9875,
+      "bond_check": 0.9875,
+      "all_bonds": 0.9875,
+      "high_energy": 0.375,
+      "low_energy": 0.8375,
+      "no_network": 0.925,
+      "novelty_ci95": [
+        0.9625,
+        1.0
+      ],
+      "bond_check_ci95": [
+        0.9625,
+        1.0
+      ],
+      "all_bonds_ci95": [
+        0.9625,
+        1.0
+      ],
+      "high_energy_ci95": [
+        0.2625,
+        0.5
+      ],
+      "low_energy_ci95": [
+        0.75,
+        0.9125
+      ],
+      "no_network_ci95": [
+        0.8625,
+        0.975
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.0,
+        "ci95": [
+          -0.025000000000000022,
+          0.0
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.0,
+        "ci95": [
+          -0.025000000000000022,
+          0.0
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.6125,
+        "ci95": [
+          0.48750000000000004,
+          0.7128124999999997
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.15000000000000002,
+        "ci95": [
+          0.07500000000000007,
+          0.23750000000000004
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.0625,
+        "ci95": [
+          0.012499999999999956,
+          0.125
+        ]
+      }
+    },
+    {
+      "false_stops": 0.5,
+      "measure": "caught_100_fs_ahead",
+      "novelty": 0.8375,
+      "bond_check": 0.8375,
+      "all_bonds": 0.85,
+      "high_energy": 0.35,
+      "low_energy": 0.6625,
+      "no_network": 0.825,
+      "novelty_ci95": [
+        0.7621875,
+        0.925
+      ],
+      "bond_check_ci95": [
+        0.7,
+        0.9125
+      ],
+      "all_bonds_ci95": [
+        0.725,
+        0.9128124999999997
+      ],
+      "high_energy_ci95": [
+        0.25,
+        0.475
+      ],
+      "low_energy_ci95": [
+        0.5375,
+        0.7625
+      ],
+      "no_network_ci95": [
+        0.7371875000000001,
+        0.9
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.0,
+        "ci95": [
+          -0.03749999999999998,
+          0.11249999999999993
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -0.012499999999999956,
+        "ci95": [
+          -0.050312500000000024,
+          0.08750000000000002
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.48750000000000004,
+        "ci95": [
+          0.36249999999999993,
+          0.6125
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.17500000000000004,
+        "ci95": [
+          0.08750000000000002,
+          0.3125
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.012500000000000067,
+        "ci95": [
+          -0.03781250000000007,
+          0.09999999999999998
+        ]
+      }
+    },
+    {
+      "false_stops": 0.5,
+      "measure": "caught_500_fs_ahead",
+      "novelty": 0.4875,
+      "bond_check": 0.525,
+      "all_bonds": 0.525,
+      "high_energy": 0.2875,
+      "low_energy": 0.4625,
+      "no_network": 0.5625,
+      "novelty_ci95": [
+        0.3871875,
+        0.6125
+      ],
+      "bond_check_ci95": [
+        0.3875,
+        0.625
+      ],
+      "all_bonds_ci95": [
+        0.3875,
+        0.6375
+      ],
+      "high_energy_ci95": [
+        0.1875,
+        0.4
+      ],
+      "low_energy_ci95": [
+        0.3375,
+        0.5625
+      ],
+      "no_network_ci95": [
+        0.45,
+        0.675
+      ],
+      "novelty_minus_bond_check": {
+        "value": -0.03750000000000003,
+        "ci95": [
+          -0.08750000000000002,
+          0.04999999999999999
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -0.03750000000000003,
+        "ci95": [
+          -0.09999999999999998,
+          0.04999999999999999
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.2,
+        "ci95": [
+          0.0625,
+          0.3375
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.024999999999999967,
+        "ci95": [
+          -0.07499999999999996,
+          0.16250000000000003
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -0.07500000000000001,
+        "ci95": [
+          -0.16250000000000003,
+          0.050000000000000044
+        ]
+      }
+    },
+    {
+      "false_stops": 0.5,
+      "measure": "median_warning_fs",
+      "novelty": 472.5,
+      "bond_check": 542.5,
+      "all_bonds": 542.5,
+      "high_energy": 0.0,
+      "low_energy": 347.5,
+      "no_network": 605.0,
+      "novelty_ci95": [
+        277.5,
+        815.1249999999999
+      ],
+      "bond_check_ci95": [
+        262.5,
+        1022.5
+      ],
+      "all_bonds_ci95": [
+        284.5,
+        1140.125
+      ],
+      "high_energy_ci95": [
+        0.0,
+        15.0
+      ],
+      "low_energy_ci95": [
+        177.5,
+        660.0
+      ],
+      "no_network_ci95": [
+        340.0,
+        1315.0
+      ],
+      "novelty_minus_bond_check": {
+        "value": -70.0,
+        "ci95": [
+          -292.75,
+          100.0
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -70.0,
+        "ci95": [
+          -377.6875,
+          90.0
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 472.5,
+        "ci95": [
+          275.0,
+          815.1249999999999
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 125.0,
+        "ci95": [
+          -187.625,
+          415.06249999999994
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": -132.5,
+        "ci95": [
+          -662.75,
+          157.6249999999999
+        ]
+      }
+    },
+    {
+      "false_stops": "frames",
+      "measure": "auroc_100_fs",
+      "novelty": 0.9102592329545456,
+      "bond_check": 0.9067113248966943,
+      "all_bonds": 0.8955762525826446,
+      "high_energy": 0.3889662964876033,
+      "low_energy": 0.6110337035123966,
+      "no_network": 0.9074360795454546,
+      "novelty_ci95": [
+        0.8647862215909091,
+        0.9501046293904958
+      ],
+      "bond_check_ci95": [
+        0.8558068988894627,
+        0.9511185676007232
+      ],
+      "all_bonds_ci95": [
+        0.8410847107438016,
+        0.9436683480759298
+      ],
+      "high_energy_ci95": [
+        0.30015256166064047,
+        0.48292808141787186
+      ],
+      "low_energy_ci95": [
+        0.5170719185821281,
+        0.6998474383393595
+      ],
+      "no_network_ci95": [
+        0.8582202269498967,
+        0.9503822152634297
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.0035479080578513233,
+        "ci95": [
+          -0.02024050071022731,
+          0.027691034994834707
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.014682980371900967,
+        "ci95": [
+          -0.009302314695247827,
+          0.04102456740702482
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.5212929364669423,
+        "ci95": [
+          0.4051645628873968,
+          0.6298812144886363
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.299225529442149,
+        "ci95": [
+          0.21608852821539257,
+          0.3945053428460743
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.002823153409091006,
+        "ci95": [
+          -0.020129810175619826,
+          0.02474939469266524
+        ]
+      }
+    },
+    {
+      "false_stops": "frames",
+      "measure": "auroc_200_fs",
+      "novelty": 0.8464498321280991,
+      "bond_check": 0.8487716296487603,
+      "all_bonds": 0.8398989540289257,
+      "high_energy": 0.3690870351239669,
+      "low_energy": 0.6309129648760331,
+      "no_network": 0.8372653021694214,
+      "novelty_ci95": [
+        0.7896914950284091,
+        0.8981965473269627
+      ],
+      "bond_check_ci95": [
+        0.7868983971461776,
+        0.9013023954028926
+      ],
+      "all_bonds_ci95": [
+        0.7776347494834711,
+        0.8915154716554752
+      ],
+      "high_energy_ci95": [
+        0.2903341780733471,
+        0.45638478176652897
+      ],
+      "low_energy_ci95": [
+        0.543615218233471,
+        0.7096658219266528
+      ],
+      "no_network_ci95": [
+        0.7773553880423554,
+        0.8919874822443181
+      ],
+      "novelty_minus_bond_check": {
+        "value": -0.002321797520661195,
+        "ci95": [
+          -0.03520824993543384,
+          0.03435464553202472
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.0065508780991734294,
+        "ci95": [
+          -0.025084985149793387,
+          0.04308843136621894
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.4773627970041322,
+        "ci95": [
+          0.3651713019757232,
+          0.5850398534349173
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.215536867252066,
+        "ci95": [
+          0.1296490347365703,
+          0.3089827850594008
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.00918452995867769,
+        "ci95": [
+          -0.01684076381714872,
+          0.03391887267561979
+        ]
+      }
+    },
+    {
+      "false_stops": "frames",
+      "measure": "auroc_500_fs",
+      "novelty": 0.7069156030965582,
+      "bond_check": 0.7064510539805419,
+      "all_bonds": 0.7189595538236218,
+      "high_energy": 0.41042309603515015,
+      "low_energy": 0.5895769039648499,
+      "no_network": 0.679250575373993,
+      "novelty_ci95": [
+        0.6299697801337781,
+        0.7798341395820089
+      ],
+      "bond_check_ci95": [
+        0.6282048309047412,
+        0.7783411189307852
+      ],
+      "all_bonds_ci95": [
+        0.6423973146142617,
+        0.7910354106551162
+      ],
+      "high_energy_ci95": [
+        0.33863551365205563,
+        0.48875752195247923
+      ],
+      "low_energy_ci95": [
+        0.5112424780475207,
+        0.6613644863479443
+      ],
+      "no_network_ci95": [
+        0.6012129254620974,
+        0.7553950889500405
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.00046454911601634397,
+        "ci95": [
+          -0.04999833742252077,
+          0.05828604342112137
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": -0.012043950727063546,
+        "ci95": [
+          -0.06050402434878133,
+          0.04489704771435936
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.29649250706140806,
+        "ci95": [
+          0.19089066096087456,
+          0.4086010943956611
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": 0.11733869913170836,
+        "ci95": [
+          0.01561508910123974,
+          0.22411311983471072
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.027665027722565183,
+        "ci95": [
+          0.0002651052019039951,
+          0.05649648673869623
+        ]
+      }
+    },
+    {
+      "false_stops": "frames",
+      "measure": "auroc_1000_fs",
+      "novelty": 0.5759163357303854,
+      "bond_check": 0.564964916282065,
+      "all_bonds": 0.572103748524203,
+      "high_energy": 0.3600397794354406,
+      "low_energy": 0.6399602205645594,
+      "no_network": 0.5720309649028658,
+      "novelty_ci95": [
+        0.49117359529339255,
+        0.6583321827320406
+      ],
+      "bond_check_ci95": [
+        0.4851408512863731,
+        0.6364191335604606
+      ],
+      "all_bonds_ci95": [
+        0.500204311339487,
+        0.6398976339100356
+      ],
+      "high_energy_ci95": [
+        0.2950342945406866,
+        0.4353520963024578
+      ],
+      "low_energy_ci95": [
+        0.5646479036975421,
+        0.7049657054593135
+      ],
+      "no_network_ci95": [
+        0.49227677463585057,
+        0.6532579525065245
+      ],
+      "novelty_minus_bond_check": {
+        "value": 0.010951419448320343,
+        "ci95": [
+          -0.05336100307234086,
+          0.07510962465564741
+        ]
+      },
+      "novelty_minus_all_bonds": {
+        "value": 0.003812587206182383,
+        "ci95": [
+          -0.0460205724200042,
+          0.0580546785410653
+        ]
+      },
+      "novelty_minus_high_energy": {
+        "value": 0.2158765562949448,
+        "ci95": [
+          0.11230400862899877,
+          0.31529738556026304
+        ]
+      },
+      "novelty_minus_low_energy": {
+        "value": -0.064043884834174,
+        "ci95": [
+          -0.17614230703009118,
+          0.04131504407266281
+        ]
+      },
+      "novelty_minus_no_network": {
+        "value": 0.0038853708275196075,
+        "ci95": [
+          -0.037446012598821875,
+          0.04074830206930854
+        ]
+      }
+    }
+  ],
+  "caught_100_fs_ahead_by_luck": {
+    "novelty": 0.04779829545454545,
+    "bond_check": 0.04630681818181818,
+    "all_bonds": 0.04630681818181818,
+    "high_energy": 0.059375,
+    "low_energy": 0.04254261363636363,
+    "no_network": 0.03700284090909091
+  },
+  "limits_from_other_sets": [
+    {
+      "limits_from": [
+        100,
+        200
+      ],
+      "novelty": {
+        "caught": 0.8,
+        "false_stops": 0.060240963855421686
+      },
+      "bond_check": {
+        "caught": 0.37777777777777777,
+        "false_stops": 0.04819277108433735
+      },
+      "all_bonds": {
+        "caught": 0.4,
+        "false_stops": 0.04819277108433735
+      },
+      "high_energy": {
+        "caught": 0.08888888888888889,
+        "false_stops": 0.12048192771084337
+      },
+      "low_energy": {
+        "caught": 0.6,
+        "false_stops": 0.04819277108433735
+      },
+      "no_network": {
+        "caught": 0.7555555555555555,
+        "false_stops": 0.03614457831325301
+      }
+    },
+    {
+      "limits_from": [
+        100,
+        300
+      ],
+      "novelty": {
+        "caught": 0.725,
+        "false_stops": 0.13636363636363635
+      },
+      "bond_check": {
+        "caught": 0.475,
+        "false_stops": 0.18181818181818182
+      },
+      "all_bonds": {
+        "caught": 0.525,
+        "false_stops": 0.20454545454545456
+      },
+      "high_energy": {
+        "caught": 0.025,
+        "false_stops": 0.11363636363636363
+      },
+      "low_energy": {
+        "caught": 0.475,
+        "false_stops": 0.07954545454545454
+      },
+      "no_network": {
+        "caught": 0.7,
+        "false_stops": 0.10227272727272728
+      }
+    },
+    {
+      "limits_from": [
+        100,
+        400
+      ],
+      "novelty": {
+        "caught": 0.8285714285714286,
+        "false_stops": 0.12903225806451613
+      },
+      "bond_check": {
+        "caught": 0.6,
+        "false_stops": 0.13978494623655913
+      },
+      "all_bonds": {
+        "caught": 0.6857142857142857,
+        "false_stops": 0.16129032258064516
+      },
+      "high_energy": {
+        "caught": 0.08571428571428572,
+        "false_stops": 0.10752688172043011
+      },
+      "low_energy": {
+        "caught": 0.6285714285714286,
+        "false_stops": 0.1827956989247312
+      },
+      "no_network": {
+        "caught": 0.8285714285714286,
+        "false_stops": 0.1935483870967742
+      }
+    },
+    {
+      "limits_from": [
+        200,
+        300
+      ],
+      "novelty": {
+        "caught": 0.7111111111111111,
+        "false_stops": 0.07228915662650602
+      },
+      "bond_check": {
+        "caught": 0.4222222222222222,
+        "false_stops": 0.08433734939759036
+      },
+      "all_bonds": {
+        "caught": 0.4,
+        "false_stops": 0.08433734939759036
+      },
+      "high_energy": {
+        "caught": 0.1111111111111111,
+        "false_stops": 0.0963855421686747
+      },
+      "low_energy": {
+        "caught": 0.4666666666666667,
+        "false_stops": 0.03614457831325301
+      },
+      "no_network": {
+        "caught": 0.6888888888888889,
+        "false_stops": 0.07228915662650602
+      }
+    },
+    {
+      "limits_from": [
+        200,
+        400
+      ],
+      "novelty": {
+        "caught": 0.775,
+        "false_stops": 0.056818181818181816
+      },
+      "bond_check": {
+        "caught": 0.475,
+        "false_stops": 0.06818181818181818
+      },
+      "all_bonds": {
+        "caught": 0.475,
+        "false_stops": 0.06818181818181818
+      },
+      "high_energy": {
+        "caught": 0.15,
+        "false_stops": 0.07954545454545454
+      },
+      "low_energy": {
+        "caught": 0.6,
+        "false_stops": 0.13636363636363635
+      },
+      "no_network": {
+        "caught": 0.75,
+        "false_stops": 0.09090909090909091
+      }
+    },
+    {
+      "limits_from": [
+        300,
+        400
+      ],
+      "novelty": {
+        "caught": 0.6571428571428571,
+        "false_stops": 0.23655913978494625
+      },
+      "bond_check": {
+        "caught": 0.45714285714285713,
+        "false_stops": 0.13978494623655913
+      },
+      "all_bonds": {
+        "caught": 0.5142857142857142,
+        "false_stops": 0.16129032258064516
+      },
+      "high_energy": {
+        "caught": 0.08571428571428572,
+        "false_stops": 0.07526881720430108
+      },
+      "low_energy": {
+        "caught": 0.45714285714285713,
+        "false_stops": 0.20430107526881722
+      },
+      "no_network": {
+        "caught": 0.6857142857142857,
+        "false_stops": 0.11827956989247312
+      }
+    }
+  ],
+  "main_number_on_new_runs_only": {
+    "failed": 60,
+    "intact": 132,
+    "novelty": 0.7833333333333333,
+    "bond_check": 0.45,
+    "all_bonds": 0.48333333333333334,
+    "high_energy": 0.06666666666666667,
+    "low_energy": 0.5666666666666667,
+    "no_network": 0.7666666666666667,
+    "novelty_minus_bond_check_ci95": [
+      0.15000000000000002,
+      0.4833333333333334
+    ],
+    "novelty_minus_all_bonds_ci95": [
+      0.13291666666666666,
+      0.4666666666666667
+    ],
+    "novelty_minus_high_energy_ci95": [
+      0.55,
+      0.85
+    ],
+    "novelty_minus_low_energy_ci95": [
+      0.08333333333333337,
+      0.35
+    ],
+    "novelty_minus_no_network_ci95": [
+      -0.06666666666666665,
+      0.09999999999999998
+    ]
+  }
+}
