@@ -237,8 +237,10 @@ asks how early it catches the failures, on 256 independent runs, of which 80 fai
 | plain bond check | 45% | +30 points (+14 to +46) |
 | high potential energy | 10% | +65 points (+51 to +79) |
 
-What helps is scoring each atom's whole surroundings instead of only the bond lengths. The network's
-learned features add nothing measurable to that here. Stopping on low energy was tried because the
+What seems to help is scoring each atom's whole surroundings instead of only the bond lengths. The
+network's learned features add nothing measurable to that at 100 fs. They do help catch failures with
+only 20 fs of notice: 91% against 84% at 10% false stops (0 to +16 points), and 97% against 85% at 20%
+(+5 to +19). Stopping on low energy was tried because the
 energy turned out to fall before a failure, so its direction was picked after seeing the data.
 
 **This reverses what an earlier version of this section said.** It reported no sign of an earlier
