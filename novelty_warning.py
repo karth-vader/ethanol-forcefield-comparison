@@ -5,8 +5,9 @@
 # a share of its 500 K runs. This asks whether a novelty score would
 # have said so in advance.
 #
-# The score and the three questions are from Sevi and Laulainen,
-# "Diagnostic Accuracy Is Not Deployment Value" (arXiv:2611.30066).
+# The score is Mahalanobis++ (Mueller and Hein, arXiv:2505.18032). Using
+# it on interatomic potentials, and the three questions, are from Sevi and
+# Laulainen, "Diagnostic Accuracy Is Not Deployment Value" (arXiv:2611.30066).
 # They score foundation potentials with Mahalanobis++ on per-atom
 # embeddings (L2-normalised features, class means, one shared shrinkage
 # covariance) and ask whether it (1) detects shift, (2) ranks error,
