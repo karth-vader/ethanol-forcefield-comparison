@@ -17,6 +17,57 @@ about a third of its runs it stretches a bond past 2 Å, which the classical fie
 reference geometries that come from 500 K dynamics, and read the temperature difference as
 model error. Their tables are kept as they were, with what is wrong said beside them.
 
+## Where this came from
+
+I built the models in 2026 and split this comparison into its own repository in December 2026.
+It started as a straightforward question, which three force fields are most accurate on one
+molecule, and turned into a different one once I ran them.
+
+**Graduate Machine Learning for Materials Science (CHEM 541/441)** is where the models come from,
+and more usefully it is where I picked up the habit that shapes this whole repository: compare a
+model against a baseline that is not a model, rather than reporting its score on its own. That is
+the only reason a hand-parameterized classical force field is in this comparison at all. It is the
+thing nobody would publish, and it is the thing that turned out to behave best in the trajectories.
+The same habit is why the novelty score above is scored against a bond check with no network in it.
+
+**Physical Chemistry** is why I did not stop at the force error. A force field is a potential
+energy surface, and what you actually want from one is the ensemble it samples, not its pointwise
+accuracy at configurations somebody else chose. Those are different questions, and this repository
+exists because I could not find the second one answered anywhere for these three models side by side.
+
+**Biostatistics** is why there are intervals on every number here and why the trajectory counts went
+from 64 runs to 256. With 20 failures out of 64, the difference between two alarms is inside the
+noise, and I was reading it as a result until I ran more.
+
+### What went wrong, and where each is written down
+
+Three mistakes are recorded in this README rather than quietly fixed, because in two of the three
+nothing in the output looked wrong:
+
+1. **The classical force field ran at an effective 125,000 K** for a while, from a unit-conversion
+   mismatch, while reporting a steady 300.0 K and conserving energy to 0.000%. See
+   [A bug this turned up](#a-bug-this-turned-up). The only check that caught it compared against an
+   external reference instead of the run's own internal consistency.
+2. **A free energy comparison scored 300 K runs against a 500 K reference** and read the temperature
+   difference as model error. The conclusions that rested on it are withdrawn in place, above.
+3. **An earlier reading of the novelty score said there was no early warning**, on the strength of 20
+   failed runs and a comparison that counted a catch 5 fs before failure the same as one 500 fs
+   before. That reverses above. The current answer splits: at 100 fs of notice the network's learned
+   features add nothing measurable to a plain bond check, and at 20 fs they do help, 91% against 84%
+   at 10% false stops. Reporting only one of those two would be the same mistake again.
+
+### What I think comes out of this
+
+The reusable finding is the negative one. Force error on held-out configurations ranks these three
+models across a factor of 16, and the geometry they actually sample ranks them across a factor of 2,
+in a different order. If that holds beyond ethanol, then the number everyone reports when releasing a
+potential is not the number that predicts whether it will survive a trajectory, and the cheap fix is
+to publish a sampled distribution next to the force MAE.
+
+I have not shown that it holds beyond ethanol. One molecule with nine atoms and no conformational
+landscape is the weakest possible case, and the obvious next step is a condensed-phase system where
+the nonbonded terms matter, which is what the molten nitrate project is for.
+
 ## Results
 
 **Static accuracy**, 1000 held-out rMD17 ethanol configurations, energies offset-corrected
